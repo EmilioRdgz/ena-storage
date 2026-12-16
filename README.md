@@ -48,5 +48,5 @@ Paleta: #00385A, #D2DBEB, #335E87, #000000. Tipografía: Proxima Nova (respaldo 
 
 Integrantes
 - Angel Alonso Espinosa: @angelalonso56
-- Nicol Alejandra Canales Pinedo: @nicolcanalesuabc
+- Nicol Alejandra Canales Pinedo: @nicolcanales-uabc
 - Emilio Rodríguez Castañeda: @EmilioRdgz
