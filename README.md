@@ -36,11 +36,32 @@ El sistema es genérico: puede aplicarse a cualquier tipo de almacén.
 - Consultar herramientas disponibles y solicitar una.
 - Ver sus préstamos y avisar cuando regresa una herramienta.
 
-# Stack tecnológico
+## Stack tecnológico
+| Capa | Tecnología |
+|---|---|
+| Frontend | React, Vite, vite-plugin-pwa, React Router, Recharts |
+| Backend | Django, Django REST Framework, Nginx, Gunicorn |
+| Base de datos | MySQL en Amazon RDS |
+| Machine Learning | scikit-learn, mlxtend, pandas |
+| Nube | AWS: S3, CloudFront, EC2, RDS, VPC |
 
-## Capa	Tecnología
+## Arquitectura del sistema
+- Los usuarios entran por CloudFront (HTTPS), que sirve la PWA desde un bucket privado de S3 y reenvía /api/* al servidor.
+- La API corre en una instancia EC2 en subred pública, dentro de la VPC, con su grupo de seguridad.
+- La base de datos vive en RDS (MySQL) en una subred privada protegida por una Network ACL.
+- El módulo de ML corre dentro de la EC2 como tarea en segundo plano. El botón "Calcular" lo inicia, el frontend consulta su estado y los resultados se guardan en RDS.
 
-
+## Estructura del repositorio
+```
+ena-storage/
+├── docs/            Documentación, diagramas y requerimientos
+├── frontend/        Aplicación React (web y PWA)
+├── backend/         API Django y módulo de Machine Learning
+├── resources/       Imágenes, logos y recursos de diseño
+├── tests/           Pruebas
+├── .gitignore
+└── README.md
+```
 
 Enlace al prototipo en Figma: https://www.figma.com/design/kkkjlv42bFGpaNXBlFablE/ENA-Prototipo?node-id=32-388&t=Mtq23mCVDNTHUax9-1
 
